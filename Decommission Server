@@ -9,7 +9,7 @@ $DnsZone        = "Yourdomain.local"
 $ServerName     = Read-Host "Enter the name of the target VM"
 
 # Step 3:  Safety confirmation
-$Confirm = Read-Host "Warning!  This will permanently delete '$ServerName'."
+$Confirm = Read-Host "Warning!  This will permanently '$ServerName'. Type YES to confirm."
 if ($Confirm -cne "YES") {
     Write-Warning "Decommission aborted by user."
     exit
@@ -21,7 +21,7 @@ try {
     # Ignore self-signed certificate warnings
     Set-PowerCLIConfiguration -InvalidCertificateAction Ignore -Confirm:$false |
     Connect-VIServer -Server $vCenterServer -ErrorAction stop | out-Null
-    $VM = Get-VM -Name $ServerName -ErrorAction STop
+    $VM = Get-VM -Name $ServerName -ErrorAction Stop
 
 # power off the vm if it is still running.
 if ($vm.PowerState -eq "PoweredOn") {

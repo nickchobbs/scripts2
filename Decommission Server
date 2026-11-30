@@ -1,6 +1,8 @@
 #This VM will connect to your Vcenter using Powercli and delete target VM from disk.  It will also connect to AD and DNS and remove the target server.
 #Be sure to enter in your vcenter, AD server, and domain.
 
+#Note:  Requires Powercli, RSAT-Active Directory, and RSAT-DNS tools
+
 
 # Step 2.  Configure Variables and prompt for target server.
 $vCenterServer  = "Vcenter.yourdomain.local"

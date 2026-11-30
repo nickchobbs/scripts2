@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param (
     [Parameter(Mandatory=$false)]
-    [string]$vCenterServer = "10.0.150.205",
+    [string]$vCenterServer = "",
 
     [Parameter(Mandatory=$false)]
     [string]$LogPath = "C:\Logs\CDDrive_Cleanup_$(Get-Date -Format 'yyyyMMdd_HHmmss').csv",
